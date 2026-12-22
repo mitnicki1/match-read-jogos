@@ -1,0 +1,8 @@
+{
+  "description": "A football stats site where the user selects a championship, date and match and sees both teams' top 3 players per stat with average and last-10-games sequence, most recent first.",
+  "entry": "client/dist/index.html",
+  "name": "Match Read Jogos",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "site-de-medias-de-jogos"
+}

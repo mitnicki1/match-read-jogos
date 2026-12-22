@@ -1,0 +1,742 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-condensed: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Visual do protótipo "Jogo Final 2", escolhido pelo usuário em
+   2026-12-17 e aplicado 100% fiel: tabela limpa de linhas finas
+   sobre branco no claro (seleção em preto) e grafite com amarelo
+   no escuro, fonte do sistema. A escolha fica salva no aparelho
+   (data-theme no <html>); sem escolha salva, vale o modo do
+   sistema. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f6f7f8;
+  --text: #16181d;
+  --dim: #767c86;
+  --faint: #767c86;
+  --border: #e4e6ea;
+  --border-soft: #eef0f2;
+  --accent: #16181d;
+  --accent-soft: rgba(22, 24, 29, 0.05);
+  --on-accent: #ffffff;
+  --green: #1d7a3a;
+  --green-text: #1d7a3a;
+  --orange: #b97d10;
+  --orange-text: #a66f0d;
+  /* Banco (2026-12-18): laranja vivo sólido, bem visível nos dois
+     temas — antes era contorno cinza apagado e passava batido. */
+  --bench: #f76707;
+  --bench-soft: rgba(247, 103, 7, 0.09);
+  --on-bench: #1c0d00;
+  --amber: #f5c518;
+  --highlight: #f5c518;
+  --highlight-soft: #fff8dc;
+  --on-highlight: #17191f;
+  --red: #c0392b;
+  --red-text: #c0392b;
+  --star-off: #cfd2d8;
+  --bar-b: #c9ccd4;
+  --radius: 3px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17181b;
+  --surface: #17181b;
+  --surface-alt: #1e2025;
+  --text: #eceef1;
+  --dim: #9aa0aa;
+  --faint: #9aa0aa;
+  --border: #2b2e34;
+  --border-soft: #22242a;
+  --accent: #f5c518;
+  --accent-soft: rgba(245, 197, 24, 0.08);
+  --on-accent: #17181b;
+  --green: #4cc26e;
+  --green-text: #4cc26e;
+  --orange: #d98e4a;
+  --orange-text: #e8a06a;
+  --bench: #ff922b;
+  --bench-soft: rgba(255, 146, 43, 0.12);
+  --on-bench: #1c0d00;
+  --amber: #f5c518;
+  --highlight: #f5c518;
+  --highlight-soft: rgba(245, 197, 24, 0.10);
+  --on-highlight: #17181b;
+  --red: #e06a5a;
+  --red-text: #e06a5a;
+  --star-off: #4d5357;
+  --bar-b: #565d61;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #17181b;
+    --surface: #17181b;
+    --surface-alt: #1e2025;
+    --text: #eceef1;
+    --dim: #9aa0aa;
+    --faint: #9aa0aa;
+    --border: #2b2e34;
+    --border-soft: #22242a;
+    --accent: #f5c518;
+    --accent-soft: rgba(245, 197, 24, 0.08);
+    --on-accent: #17181b;
+    --green: #4cc26e;
+    --green-text: #4cc26e;
+    --orange: #d98e4a;
+    --orange-text: #e8a06a;
+    --bench: #ff922b;
+    --bench-soft: rgba(255, 146, 43, 0.12);
+    --on-bench: #1c0d00;
+    --amber: #f5c518;
+    --highlight: #f5c518;
+    --highlight-soft: rgba(245, 197, 24, 0.10);
+  --on-highlight: #17181b;
+    --red: #e06a5a;
+    --red-text: #e06a5a;
+    --star-off: #4d5357;
+    --bar-b: #565d61;
+  }
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Compact, angular controls (user request, 2026-12-17: no flattened
+   or round/pill buttons, text never cut): straight 2px corners on
+   every button and a 32px minimum tap height. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+
+  button {
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* Visible keyboard focus everywhere: a thin accent outline, the
+     same selection language as the rest of the page. */
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   NBA Linha 6 — CSS do protótipo aprovado (nba-linha-6/index.html),
+   copiado valor a valor e escopado em .nba6 (user request,
+   2026-12-17: "100% leal ao protótipo"). Vale para a PÁGINA DO
+   JOGO, sempre a escura do protótipo — fundo #0f1113, Archivo
+   leve, números em JetBrains Mono, âmbar #e6b83a — independente
+   do tema Claro/Escuro. A lista de jogos segue o padrão do
+   futebol (pedido posterior do usuário, 2026-12-17) e usa os
+   tokens do tema, fora daqui. As classes espelham as do
+   protótipo (.game, .markets, .mk, .linebar, .stepper, .quick,
+   .teams, .hint, .list, .row, .num, .who, .name, .seq, .cell,
+   .score, .x10, .avg, .out, .tag, .sub, .arrow) com o prefixo
+   nba6-. Só a volta ("‹ Jogos") não existe no protótipo (tela
+   única de jogo): usa os mesmos tokens, tipografia e
+   espaçamentos dele. */
+.nba6 {
+  --nba-bg: #0f1113;
+  --nba-panel: #16181b;
+  --nba-panel2: #1b1e22;
+  --nba-line: #26292e;
+  --nba-line2: #31353c;
+  --nba-ink: #eceef0;
+  --nba-mut: #9aa0a8;
+  --nba-faint: #666d76;
+  --nba-amber: #e6b83a;
+  --nba-green: #3ecf6e;
+  --nba-green-dim: rgba(62, 207, 110, 0.14);
+  --nba-red: #e05a4e;
+  --nba-red-dim: rgba(224, 90, 78, 0.13);
+  --nba-bench: #ff7a1a;
+  min-height: 100vh;
+  background: var(--nba-bg);
+  color: var(--nba-ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+.nba6 button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 36px;
+  border-radius: 0;
+  white-space: normal;
+}
+.nba6 :focus-visible {
+  outline: 1px solid var(--nba-amber);
+  outline-offset: 2px;
+}
+.nba6-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 10px 12px 26px;
+}
+
+/* volta + data/hora (integração com a lista; tipografia do protótipo) */
+.nba6-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 6px;
+}
+.nba6-back {
+  padding: 0;
+  font-size: 12px;
+  color: var(--nba-mut);
+  white-space: nowrap;
+}
+.nba6-when {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--nba-faint);
+  white-space: nowrap;
+}
+/* Botão Bilhete no topo da página do jogo (2026-12-18): discreto,
+   nos tokens do protótipo; o painel só abre pelo clique, sem
+   barra fixa embaixo. Contagem em âmbar quando há seleção e
+   ponto vermelho quando há alerta de escalação. */
+.nba6-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nba6-open-ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  height: 30px;
+  min-height: 32px;
+  border: 1px solid var(--nba-line2);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--nba-mut);
+  background: transparent;
+  white-space: nowrap;
+}
+.nba6-open-ticket-count {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--nba-amber);
+  color: #17181b;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.nba6-open-ticket-alert {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nba-red);
+}
+/* jogo */
+.nba6-game {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 10px;
+  border-bottom: 1px solid var(--nba-line);
+}
+.nba6-game h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nba6-game h2 span {
+  color: var(--nba-faint);
+  font-weight: 300;
+}
+.nba6-ppg {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--nba-mut);
+  white-space: nowrap;
+  text-align: right;
+}
+.nba6-ppg b {
+  color: var(--nba-ink);
+  font-weight: 500;
+}
+.nba6-ppg small {
+  display: block;
+  font-family: "Archivo", sans-serif;
+  font-size: 9.5px;
+  color: var(--nba-faint);
+  letter-spacing: 0.04em;
+}
+
+/* mercados */
+.nba6-markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 0 8px;
+}
+.nba6-mk {
+  padding: 0 10px;
+  height: 30px;
+  min-height: 36px;
+  border: 1px solid var(--nba-line2);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--nba-mut);
+  background: transparent;
+  white-space: nowrap;
+}
+.nba6-mk.on {
+  color: var(--nba-amber);
+  border-color: rgba(230, 184, 58, 0.55);
+  background: rgba(230, 184, 58, 0.07);
+  font-weight: 500;
+}
+
+/* Mais de / Menos de (Over/Under, 2026-12-18): seletor de dois
+   lados entre os mercados e a barra da linha, nos mesmos tokens do
+   protótipo — metade/metade como Casa/Visitante, selecionado em
+   âmbar como o mercado aberto. */
+.nba6-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 0 0 8px;
+}
+.nba6-side button {
+  height: 32px;
+  border: 1px solid var(--nba-line2);
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: var(--nba-mut);
+  background: transparent;
+  white-space: nowrap;
+}
+.nba6-side button.on {
+  color: var(--nba-amber);
+  border-color: rgba(230, 184, 58, 0.55);
+  background: rgba(230, 184, 58, 0.07);
+  font-weight: 500;
+}
+
+/* + Bilhete na pauta da NBA (2026-12-18): mesmo gesto do futebol,
+   nos tokens do protótipo; selecionado em âmbar. */
+.nba6-ticket {
+  margin-top: 6px;
+  padding: 0 8px;
+  height: 28px;
+  min-height: 32px;
+  border: 1px solid var(--nba-line2);
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--nba-mut);
+  background: transparent;
+  white-space: nowrap;
+}
+.nba6-ticket.on {
+  color: var(--nba-amber);
+  border-color: rgba(230, 184, 58, 0.55);
+  background: rgba(230, 184, 58, 0.07);
+  font-weight: 500;
+}
+
+/* linha */
+.nba6-linebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nba-panel);
+  border: 1px solid var(--nba-line);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+.nba6-linebar .nba6-lab {
+  font-size: 11px;
+  color: var(--nba-mut);
+  white-space: nowrap;
+}
+.nba6-linebar .nba6-lab b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--nba-ink);
+  font-weight: 500;
+}
+.nba6-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+  border: 1px solid var(--nba-line2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.nba6-stepper button {
+  width: 38px;
+  height: 38px;
+  font-size: 17px;
+  color: var(--nba-amber);
+  background: var(--nba-panel2);
+}
+.nba6-stepper button:active {
+  background: #23272d;
+}
+.nba6-stepper .nba6-val {
+  min-width: 58px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--nba-ink);
+}
+.nba6-quick {
+  display: flex;
+  gap: 5px;
+  padding: 7px 0 2px;
+  flex-wrap: wrap;
+}
+.nba6-quick button {
+  padding: 0 9px;
+  height: 28px;
+  min-height: 32px;
+  border: 1px solid var(--nba-line);
+  border-radius: 3px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--nba-faint);
+}
+.nba6-quick button.on {
+  color: var(--nba-ink);
+  border-color: var(--nba-line2);
+  background: var(--nba-panel2);
+}
+
+/* times */
+.nba6-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 10px 0 8px;
+}
+.nba6-teams button {
+  height: 34px;
+  border: 1px solid var(--nba-line);
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: var(--nba-mut);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.nba6-teams button small {
+  color: var(--nba-faint);
+  font-size: 10px;
+  margin-right: 5px;
+  letter-spacing: 0.05em;
+}
+.nba6-teams button.on {
+  color: var(--nba-ink);
+  border-color: rgba(230, 184, 58, 0.5);
+  background: rgba(230, 184, 58, 0.06);
+  font-weight: 500;
+}
+.nba6-teams button.on small {
+  color: var(--nba-amber);
+}
+
+.nba6-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 2px 7px;
+  font-size: 10.5px;
+  color: var(--nba-faint);
+}
+.nba6-hint b {
+  color: var(--nba-mut);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* pauta numerada */
+.nba6-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nba6-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 9px;
+  align-items: center;
+  background: var(--nba-panel);
+  border: 1px solid var(--nba-line);
+  border-radius: 4px;
+  padding: 8px 10px 8px 0;
+}
+.nba6-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nba-amber);
+  text-align: center;
+  border-right: 1px solid var(--nba-line);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nba6-row.dim .nba6-num {
+  color: var(--nba-faint);
+}
+.nba6-who {
+  min-width: 0;
+}
+.nba6-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nba6-name span {
+  color: var(--nba-faint);
+  font-weight: 300;
+  font-size: 11px;
+  margin-left: 5px;
+}
+.nba6-seq {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+  flex-wrap: nowrap;
+}
+.nba6-cell {
+  width: 21px;
+  height: 19px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  border-radius: 2px;
+  border: 1px solid var(--nba-line2);
+  color: var(--nba-faint);
+}
+.nba6-cell.hit {
+  background: var(--nba-green-dim);
+  border-color: rgba(62, 207, 110, 0.45);
+  color: var(--nba-green);
+  font-weight: 500;
+}
+.nba6-score {
+  text-align: right;
+  min-width: 52px;
+}
+.nba6-x10 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.nba6-x10 small {
+  font-size: 10px;
+  color: var(--nba-faint);
+  font-weight: 400;
+}
+.nba6-x10.hi {
+  color: var(--nba-green);
+}
+.nba6-x10.mid {
+  color: var(--nba-amber);
+}
+.nba6-x10.lo {
+  color: var(--nba-red);
+}
+.nba6-avg {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--nba-mut);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.nba6-avg small {
+  color: var(--nba-faint);
+  font-family: "Archivo", sans-serif;
+  font-size: 9.5px;
+}
+
+/* indisponível + substituto */
+.nba6-out {
+  background: var(--nba-panel);
+  border: 1px dashed var(--nba-line2);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+.nba6-out .nba6-row {
+  background: none;
+  border: 0;
+  padding: 0;
+  grid-template-columns: 34px 1fr auto;
+}
+.nba6-out .nba6-num {
+  border-right: 0;
+  color: var(--nba-red);
+  font-size: 13px;
+}
+.nba6-out .nba6-name {
+  color: var(--nba-mut);
+}
+.nba6-tag {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--nba-red);
+  border: 1px solid rgba(224, 90, 78, 0.45);
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: 1px;
+  font-weight: 500;
+}
+/* dúvida fica na pauta com etiqueta âmbar; banco (2026-12-18)
+   ganha selo laranja sólido e faixa no card, bem visível — antes
+   era etiqueta cinza apagada e passava batido. */
+.nba6-tag.amber {
+  color: var(--nba-amber);
+  border-color: rgba(230, 184, 58, 0.45);
+}
+.nba6-tag.bench {
+  color: #1c0d00;
+  background: var(--nba-bench);
+  border-color: var(--nba-bench);
+  font-weight: 700;
+}
+.nba6-row.bench,
+.nba6-out.bench {
+  border-color: rgba(255, 122, 26, 0.65);
+  box-shadow: inset 3px 0 0 var(--nba-bench);
+}
+.nba6-sub {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 9px;
+  align-items: center;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--nba-line);
+}
+.nba6-arrow {
+  color: var(--nba-amber);
+  text-align: center;
+  font-size: 14px;
+}
+.nba6-sub .nba6-name {
+  font-size: 12.5px;
+}
+.nba6-sub .nba6-name span {
+  color: var(--nba-amber);
+  font-size: 10.5px;
+}
+.nba6-sub .nba6-cell {
+  width: 20px;
+  height: 18px;
+  font-size: 10px;
+}
+
+.nba6-footer {
+  padding: 14px 2px 0;
+  font-size: 10.5px;
+  color: var(--nba-faint);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nba6-note {
+  padding: 10px 2px 0;
+  font-size: 12px;
+  color: var(--nba-mut);
+  overflow-wrap: break-word;
+}
+.nba6-empty {
+  padding: 26px 2px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--nba-mut);
+}
+
+@media (max-width: 400px) {
+  .nba6-cell {
+    width: 19px;
+    font-size: 10px;
+  }
+  .nba6-row {
+    grid-template-columns: 30px 1fr auto;
+    gap: 7px;
+    padding-right: 8px;
+  }
+  .nba6-score {
+    min-width: 46px;
+  }
+}
